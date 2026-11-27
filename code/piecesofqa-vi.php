@@ -12,3 +12,9 @@ add_filter('gettext', function ($t, $s, $d) {
 }, 10, 3);
 remove_action('wp_head', 'print_emoji_detection_script', 7);
 remove_action('wp_print_styles', 'print_emoji_styles');
+add_action('wp_head', function () {
+	echo '<style>@media(min-width:769px) and (max-width:1100px){#site-menu>li>a{padding-left:7px!important;padding-right:7px!important;font-size:11px!important;letter-spacing:0!important}#site-menu{padding-right:40px}}</style>';
+}, 99);
+
+// Ảnh dọc ở danh sách bài: cắt khung 4:3 để không chiếm cả màn hình.
+add_action('wp_head', function(){ echo '<style>article.content-post .site-images>a img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 35%}body.single article.content-post .site-images img{width:100%;max-height:560px;object-fit:cover;object-position:center 35%}</style>'; }, 99);

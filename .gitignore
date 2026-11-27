@@ -1,3 +1,5 @@
 wp-admin-cred.txt
 .DS_Store
 _static/
+photos/
+*.sql
